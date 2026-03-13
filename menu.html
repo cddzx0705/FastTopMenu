@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSFiddle ohwur739</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FASTOP IOS - GOD MODE</title>
+<script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+<style>
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#05070f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+}
+.card{
+  background:#0e1222;
+  padding:30px;
+  border-radius:18px;
+  width:320px;
+  box-shadow:0 0 35px rgba(0,255,200,.25);
+  text-align:center;
+}
+input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  background:#161a2e;
+  color:white;
+  margin-top:10px;
+}
+button{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(90deg,#00ffc3,#00c3ff);
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+.status{
+  margin-top:10px;
+  font-size:14px;
+}
+.ok{color:#00ffae}
+.err{color:#ff4d4d}
+.menu{
+  margin-top:20px;
+  text-align:left;
+}
+.toggle{
+  display:flex;
+  justify-content:space-between;
+  margin:8px 0;
+}
+</style>
+</head>
+<body>
+<div id="app" class="card">
+
+<h2>🔐 FASTOP IOS</h2>
+
+<div v-if="!logged">
+<input v-model="key" placeholder="Nhập key...">
+<button @click="login">LOGIN</button>
+<div class="status" :class="statusClass">{{status}}</div>
+</div>
+
+<div v-if="logged">
+<h3>✅ GOD MODE</h3>
+<div class="status ok">Key Status: {{keyStatus}}</div>
+
+<div class="menu">
+<div class="toggle">
+<span>120 FPS</span>
+<input type="checkbox" v-model="features.fps120">
+</div>
+
+<div class="toggle">
+<span>Wall Hack</span>
+<input type="checkbox" v-model="features.wallhack">
+</div>
+
+<div class="toggle">
+<span>No Recoil</span>
+<input type="checkbox" v-model="features.norecoil">
+</div>
+
+<div class="toggle">
+<span>God Mode</span>
+<input type="checkbox" v-model="features.god">
+</div>
+</div>
+
+<button @click="logout">LOGOUT</button>
+</div>
+
+</div>
+
+<script>
+
+// 👉 DÁN LINK WEB APP GOOGLE SCRIPT CỦA BẠN Ở ĐÂY
+const SERVER = "https://script.google.com/macros/s/AKfycbzayEH2dOpTN-xOFvzm3CCltwxj-cg8sgYziLXV2hulgQIsNQlh1a1-pZP_tW2dNWtW/exec";
+
+new Vue({
+  el:'#app',
+  data:{
+    key:'',
+    status:'Chưa đăng nhập',
+    statusClass:'',
+    logged:false,
+    keyStatus:'UNKNOWN',
+    hwid:null,
+    features:{
+      fps120:false,
+      wallhack:false,
+      norecoil:false,
+      god:false
+    }
+  },
+
+  created(){
+    this.hwid = this.generateHWID();
+  },
+
+  methods:{
+
+    generateHWID(){
+      let id = localStorage.getItem('HWID');
+      if(!id){
+        id = 'HWID-'+Math.random().toString(36).substr(2,12);
+        localStorage.setItem('HWID',id);
+      }
+      return id;
+    },
+
+    async login(){
+      this.status='Đang kiểm tra key...';
+      this.statusClass='';
+
+      try{
+        const res = await fetch(SERVER,{
+          method:'POST',
+          body:JSON.stringify({
+            action:'login',
+            key:this.key,
+            hwid:this.hwid
+          })
+        });
+
+        const data = await res.json();
+
+        if(data.success){
+          this.logged=true;
+          this.keyStatus=data.status;
+          this.status='Đăng nhập thành công';
+          this.statusClass='ok';
+        }else{
+          this.status=data.message;
+          this.statusClass='err';
+        }
+
+      }catch(e){
+        this.status='❌ Không kết nối server';
+        this.statusClass='err';
+      }
+    },
+
+    logout(){
+      this.logged=false;
+      this.key='';
+      this.status='Đã đăng xuất';
+      this.statusClass='';
+    }
+
+  }
+});
+
+</script>
+</body>
+</html>
+
+
+  <script>
+    
+  </script>
+</body>
+</html>
